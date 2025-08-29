@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Love Anniversary 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #ff758c 0%, #ff7eb3 50%, #ffc3a0 100%);
+}
+
+/* Sections */
+.section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;  /* ensures full screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;  /* allow scrolling if content exceeds screen */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  padding: 20px;  /* keeps button visible */
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+
+/* Background gradient */
+.heart-bg {
+  background: radial-gradient(circle at center, #ff758c 0%, #ff7eb3 50%, #ffc3a0 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Floating hearts & texts */
+.bubble {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  animation: floatUp linear infinite;
+  white-space: nowrap;
+  z-index: 1;
+  font-size: calc(3vw + 10px);
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 0; }
+  30%  { opacity: 1; }
+  to   { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Title heartbeat animation */
+.welcome-text, .memory-title {
+  font-size: 2.5rem;
+  color: #fff;
+  animation: heartbeat 1.5s infinite;
+  text-shadow: 0 0 10px rgba(255,255,255,0.9), 0 0 20px #ff4d6d;
+  z-index: 2;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(0.9); }
+  75% { transform: scale(1.1); }
+}
+
+/* Anniversary/Memory message with watery glow */
+.welcome-msg, .memory-text {
+  color: #fff;
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 20px auto;
+  line-height: 1.6;
+  text-align: center;
+  z-index: 2;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+  text-shadow: 
+    0 0 5px rgba(255,255,255,0.6),
+    0 0 10px rgba(0,191,255,0.7),
+    0 0 20px rgba(30,144,255,0.8),
+    0 0 40px rgba(0,191,255,0.6);
+}
+
+/* Button styling */
+.start-btn {
+  margin-top: 30px;
+  margin-bottom: 20px; /* ensures button is visible on mobile */
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+.start-btn:hover { background: #e63956; transform: scale(1.05); }
+
+/* Cursor-following bubbles */
+#cursorBubbles {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; /* lets taps pass through */
+  z-index: 20;
+  touch-action: none;
+}
+.cursor-bubble {
+  position: absolute;
+  font-size: calc(3vw + 10px);
+  color: #ff4d6d;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.1s ease-out, opacity 0.3s;
+}
+</style>
+</head>
+<body>
+
+<div id="cursorBubbles"></div>
+
+<!-- Opening Section -->
+<div class="section heart-bg" id="opening">
+  <div id="bubbles"></div>
+  <h1 class="welcome-text">💖 Happy 1st Anniversary 💖</h1>
+  <p class="welcome-msg">
+    From <b>JSSSURYA</b> to <b>JSSPRIYA</b><br><br>
+    On this day, our love completes one beautiful year.<br>
+    Every heartbeat of mine belongs only to you forever 💕
+  </p>
+  <button class="start-btn" onclick="nextSlide('opening','slide2')">Open My Heart ➝</button>
+</div>
+
+<!-- Slide 2: How We Met -->
+<div class="section heart-bg hidden" id="slide2">
+  <div id="bubbles2"></div>
+  <h2 class="memory-title">🌸 How We Met 🌸</h2>
+  <p class="memory-text">
+    I met JSSPRIYA in Free Fire back in May. 💖 <br><br>
+    I requested her many times heheh 😄, and we finally started talking.  
+    When I asked where she came from, she said “Earth” 🌎… then suddenly went!  
+    I “revenged” her 😏 and that became one of my happiest moments. <br><br>
+    She came into my life when I was nothing, and after she arrived, my life started twinkling like stars ✨.  
+    A magical light seemed to come from her hand to help me. <br><br>
+    Our whole night was filled with games, laughter from night till morning, and thrilling moments.  
+    Finally, I got her number (my clever plan worked hehe 😜), and she completely trusted me and gave me her everything. 💕
+  </p>
+  <button class="start-btn" onclick="nextSlide('slide2','slide3')">Next Memory ➝</button>
+</div>
+
+<!-- Slide 3: Placeholder -->
+<div class="section heart-bg hidden" id="slide3">
+  <div id="bubbles3"></div>
+  <h2 class="memory-title">🌸 Day 2: First Date 🌸</h2>
+  <p class="memory-text">
+    Your Day 2 memory goes here… <br>
+    You can keep adding Day 3, Day 4… until September 18th 💖
+  </p>
+  <button class="start-btn" onclick="nextSlide('slide3','slide4')">Next Memory ➝</button>
+</div>
+
+<script>
+// Floating bubbles texts
+const bubbleTexts = [
+  "❤","💖","💕",
+  "JSSSURYA ❤️ JSSPRIYA",
+  "Forever Love 💞",
+  "💘 My Heart is Yours 💘",
+  "1 Year of Us 💍",
+  "💓 Together Always 💓"
+];
+
+function createHeartForSlide(bubbleId) {
+  const heart = document.createElement("div");
+  heart.classList.add("bubble");
+  heart.innerHTML = bubbleTexts[Math.floor(Math.random()*bubbleTexts.length)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20+15) + "px";
+  heart.style.animationDuration = (Math.random()*6+4) + "s";
+  document.getElementById(bubbleId).appendChild(heart);
+  setTimeout(()=>{ heart.remove(); }, 10000);
+}
+
+setInterval(()=>{ createHeartForSlide('bubbles'); }, 700);
+setInterval(()=>{ createHeartForSlide('bubbles2'); }, 700);
+setInterval(()=>{ createHeartForSlide('bubbles3'); }, 700);
+
+function nextSlide(currentId, nextId) {
+  const current = document.getElementById(currentId);
+  const next = document.getElementById(nextId);
+  current.classList.add("hidden");
+  setTimeout(()=>{ next.classList.remove("hidden"); }, 1000);
+}
+
+// Cursor-follow hearts
+function createCursorHeart(x, y) {
+  const bubble = document.createElement("div");
+  bubble.classList.add("cursor-bubble");
+  const bubbleEmojis = ["❤","💖","💕","💘","💞"];
+  bubble.innerHTML = bubbleEmojis[Math.floor(Math.random()*bubbleEmojis.length)];
+  
+  bubble.style.left = x + "px";
+  bubble.style.top = y + "px";
+  bubble.style.opacity = 1;
+
+  document.getElementById("cursorBubbles").appendChild(bubble);
+
+  setTimeout(()=>{
+    bubble.style.transform = `translateY(-50px) scale(0.5)`;
+    bubble.style.opacity = 0;
+  }, 50);
+
+  setTimeout(()=>{ bubble.remove(); }, 800);
+}
+
+// Mouse support
+document.addEventListener("mousemove", e=> createCursorHeart(e.clientX, e.clientY));
+
+// Touch support with throttle for mobile
+let lastTouch = 0;
+document.addEventListener("touchmove", e=>{
+  const now = Date.now();
+  if(now - lastTouch > 50){
+    const touch = e.touches[0];
+    createCursorHeart(touch.clientX, touch.clientY);
+    lastTouch = now;
+  }
+});
+</script>
+</body>
+</html>
